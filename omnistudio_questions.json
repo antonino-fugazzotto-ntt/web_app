@@ -1,0 +1,1533 @@
+[
+  {
+    "id": 1,
+    "category": "Integration Procedures",
+    "text": "An integration Procedure uses an HTTP action to makea REST API call. The response from the REST API must be converted into a specific XML structure before sending it as an input to another external wen service.\nHow should the developer configure the Integration Procedure to meet this requirement?",
+    "options": [
+      "Use a Remote Action that calls the XMLStreamReader class",
+      "Use a Remote Action that calls the XMLStreamWriter class",
+      "Use a DataRaptor Transform to convert JSON to XML",
+      "Use a DataRaptor Extract and check the XML checkbox on the Output JSON Path."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "According to the OmniStudio Developer Guide, “DataRaptor Transform actions can convert JSON to XML and vice versa.” Therefore, the correct answer is C."
+  },
+  {
+    "id": 2,
+    "category": "OmniScripts",
+    "text": "A developer examines data received from an external data source. The data is nested two levels down in the JSON structure.\nWhich OmniStudio tool could the developer use to simplify this data?",
+    "options": [
+      "A guided workflow",
+      "A DataRaptor Transform",
+      "An HTTP Action Element",
+      "An integration Procedure"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "A DataRaptor Transform can simplify nested data by transforming it into a flat structure. The developer can use JSON paths to map the input data to the output data and define the output structure."
+  },
+  {
+    "id": 3,
+    "category": "FlexCards",
+    "text": "A developer is creating a FlexCard for a new Community page. The FlexCard will display case information along with actions to close the case and update the case, and it will be styled using the Community's theme.\nWhat must the developer do to configure the FlexCard for deployment in a community?",
+    "options": [
+      "Set the Deployment property in Card Configuration to \"Community\"",
+      "Add the FlexCard's API name to the FlexCard Player component",
+      "Set the Target property in Publish Options to \"CommunityPage\"",
+      "Configure the Component Visibility in the Custom Component"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The FlexCard Player component is used to display FlexCards in a community page. The developer needs to add the FlexCard’s API name to the FlexCard Player component to configure the FlexCard for deployment in a community."
+  },
+  {
+    "id": 4,
+    "category": "DataRaptors",
+    "text": "Refer to the exhibit below. What is the marge code needed for this integration procedure structure to pass a CaseNumber node from the DRReadCase DataRaptor Extract Action to the HTTP Action’s HTTP URL?",
+    "options": [
+      "%DRReadCase: CaseNumber%",
+      "((DRRCase, CaseNumber))",
+      "MTTOPDetCaseDetail: CaseNumber%",
+      "((CaseNumber))"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The merge code syntax for passing data from a DataRaptor Extract Action to an HTTP Action is % DataRaptorName: NodeName%. In this case, it is %DRReadCase: CaseNumber%."
+  },
+  {
+    "id": 5,
+    "category": "Troubleshooting and Deployment",
+    "text": "…… configure Additional input to send exactly the same data? Assume that the develop checkedSend Only Additional input.\nA)\nB)\nC)\nD)",
+    "options": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Option D is the correct way to configure Additional input to send exactly the same data as Input Data. The Additional input should have the same key/value pairs as Input Data, and the value should be set to {{InputData.key}} for each key. This will pass the value of Input Data for each key to Additional input."
+  },
+  {
+    "id": 6,
+    "category": "Integration Procedures",
+    "text": "Why would a developer clone an Integration Procedure instead of versioning it?",
+    "options": [
+      "The new Integration Procedure uses a Cache Block.",
+      "The new Integration Procedure will be used independently.",
+      "The new Integration Procedure is replacing stub data.",
+      "The new Integration Procedure is Chainable."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "OmniStudio best practices dictate that versioning is used when enhancements are required within the same logical flow, while cloning is preferred when the new flow is functionally different and used separately.\nB. The new Integration Procedure will be used independently – Correct. Cloning creates an entirely new IP definition, ideal for building a similar but standalone process, rather than altering behavior for an existing process.\nIncorrect Options:\nA. Using a Cache Block is unrelated to cloning vs. versioning.\nC. Replacing stub data does not require cloning; could be done in a version.\nD. Chainability does not influence whether you should clone or version.\nSalesforce OmniStudio Guide # Cloning vs. Versioning Integration Procedures"
+  },
+  {
+    "id": 7,
+    "category": "Integration Procedures",
+    "text": "Refer to the exhibit below.\nIn this Integration Procedure structure, which Send JSON Path should be used to send the output of the Action1 element to a Remote Action?",
+    "options": [
+      "BlockA.BlockB.Action1",
+      "BlockA:BlockB:Action1",
+      "Action1:BlockB:BlockA",
+      "Action1.BlockB.BlockA"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "In OmniStudio Integration Procedures, when you want to reference the output of an element in a nested block (e.g., for use in a Remote Action or another step), you must use dot notation that mirrors the block structure hierarchy.\nIn the exhibit:\nAction1 is nested inside:\nBlockB, which is nested inside:\nBlockA\nTherefore, the correct Send JSON Path to access the result of Action1 is:\nCopyEdit\nBlockA.BlockB.Action1\nThis format complies with the standard output reference syntax in Integration Procedures, which follows the pattern:\nphp-template\nCopyEdit\n<ParentBlock>.<ChildBlock>.<ActionElement>\nIncorrect Options:\nB. BlockA:BlockB:Action1 – Uses colons instead of dots. This is invalid syntax in JSON path resolution within Integration Procedures.\nC. Action1:BlockB:BlockA – Incorrect order and invalid separators.\nD. Action1.BlockB.BlockA – Incorrect order (reversed path).\nReference:\nSalesforce OmniStudio Developer Guide # Integration Procedure Element JSON Pathing\nBest Practices for Send JSON Path # Nested Blocks and Element Referencing"
+  },
+  {
+    "id": 8,
+    "category": "Troubleshooting and Deployment",
+    "text": "Refer to the exhibit below. A developer has configured an integration Procedure element with Additional input.\nAlternatively, how could the developer configure SEND/RESPONSE TRNSFORMATION to send exactly the same data? Assume the developer has un-checked Send Only Additional input.\nA)\nB)\nC)\nD)",
+    "options": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The Send JSON Path syntax for accessing an element from an Integration Procedure structure is BlockName. ElementName. In this case, the BlockName is BlockX and the ElementName is ActionZ. The colon (:) is used to separate the input and output parameters, not the block and element names. The order of the block and element names should follow the hierarchy of the structure, from top to bottom. The Additional input parameter is not needed in this case, as it is already included in the Send JSON Path."
+  },
+  {
+    "id": 9,
+    "category": "Calculation Procedures and Matrices",
+    "text": "A developer needs to configure a calculation procedure to calculation a subtotal using two different depending on whether the input Boolean variable is Customer is set to true or false.\nHow should a developer configure the calculation procedure to conditionally execute the correct formula?",
+    "options": [
+      "Use two separate Calculation Steps with the Conditional Step property selected: use the ISTRUE (is Customer) and NOT (ISTRUE) (is Customer) functions in the Condition syntax.",
+      "Use two separate Calculation Steps with the Conditional Step property selected: reference just the is Customer variable in the Conditional syntax (no comparison necessary)",
+      "Use two separate Calculation Steps with the Conditional Step property selected: compare theisCustomer variable directly to the literal true and false values in the Condition syntax.",
+      "Use a single Calculation Steps with IF statement directly in the formula definition to reference the isCustomer variable and conditionally perform the appropriate calculation."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Using two separate Calculation Steps with the Conditional Step property selected allows the developer to specify different formulas based on different conditions. The ISTRUE(isCustomer) and NOT(ISTRUE (isCustomer)) functions are used to evaluate the Boolean variable in the Condition syntax. The other options are either missing the Conditional Step property, using incorrect comparison operators, or using an IF statement instead of separate Calculation Steps."
+  },
+  {
+    "id": 10,
+    "category": "OmniScripts",
+    "text": "Which two of these options can a developer use to retrieve data from a Salesforce object?\nChoose 2 answers",
+    "options": [
+      "A DataRaptor Load Action",
+      "A DataRaptor Extract Action",
+      "A Lookup Input Element",
+      "A DataRapt or Post Action"
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "explanation": "A DataRaptor Load Action can be used to retrieve data from a Salesforce object by specifying the object name, fields, and filter criteria. A Lookup Input Element can be used to retrieve data from a Salesforce object by allowing the user to search for a record using a lookup field"
+  },
+  {
+    "id": 11,
+    "category": "Calculation Procedures and Matrices",
+    "text": "A developer needs to use the COUNTIF function to process data entered by the user in an OmniScript. The output of the function needs to be displayed to the user immediately in the current step.\nBased on best practice, which element should the developer use this function in?",
+    "options": [
+      "Set Values element",
+      "Formula element",
+      "Range element"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "In OmniScripts, if you need to apply a function (like COUNTIF) to dynamic data and show the result immediately, the Formula element is the correct choice.\nB. Formula element – The Formula element supports real-time calculation using OmniStudio expression functions (like COUNTIF, SUM, etc.) and updates values instantly on the screen without the need for server calls.\nIncorrect Options:\nA. Set Values element is used to set static or conditional values but doesn’t support formula evaluation.\nC. Range element is used for value comparisons and conditions, not for calculations.\nSalesforce OmniStudio Developer Guide # OmniScript Formula Element"
+  },
+  {
+    "id": 12,
+    "category": "OmniScripts",
+    "text": "An OmniScript displays data from an API using an Integration Procedure, but some of the data is missing.\nWhich two configuration errors could cause this?\nChoose 2 answers",
+    "options": [
+      "The missing data is trimmed in the Integration Procedure Action Response JSON Path.",
+      "The element name for the missing data does not match the JSON node key in the Integration Procedure Response.",
+      "The Integration Procedure Preview Input Parameters do not match the JSON sent from the OmniScript.",
+      "The JSON sent from the Integration Procedure Action does not match any of the Original Input for the Integration Procedure."
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "When an OmniScript receives incomplete data from an Integration Procedure, the issue is typically in Response JSON path mapping or naming mismatches.\nA. The missing data is trimmed in the Integration Procedure Action Response JSON Path – If the Response JSON Path only points to part of the structure, any nested or unrelated values are excluded from the output.\nB. The element name for the missing data does not match the JSON node key in the Integration Procedure Response – OmniScript expects a matching node name to bind the data to UI elements. If the key doesn’t match, that field will appear blank.\nIncorrect Options:\nC. Preview Input Parameters are only for testing in the Integration Procedure editor; they don’t affect runtime execution.\nD. Even if the JSON from the Integration Procedure Action is different from the original IP input, it would cause a failure or unexpected data, not necessarily missing specific values.\nSalesforce OmniStudio # Integration Procedures # JSON Path and Data Binding"
+  },
+  {
+    "id": 13,
+    "category": "OmniScripts",
+    "text": "The OmniScript must retrieve device details stored in the Asset object and then call an external system to send troubleshooting commands via REST API to the device.\nWhich two OmniScript element should the developer use to configure this functionality?",
+    "options": [
+      "DataRaptor Extract Action",
+      "REST API Action",
+      "Navigation Action",
+      "SOQL Action",
+      "HTTP Action"
+    ],
+    "correct": [
+      0,
+      4
+    ],
+    "explanation": "According to the OmniScript Action Elements page, a DataRaptor Extract Action can be used to “get data from one or more Salesforce records” and an HTTP Action can be used to “get, save, or delete data through a web application programming interface (API)”."
+  },
+  {
+    "id": 14,
+    "category": "Calculation Procedures and Matrices",
+    "text": "Which calculation procedure version in the list would execute on 2/15/2020at 12:00 PM?",
+    "options": [
+      "Version Number 1",
+      "Version Number 4",
+      "Version Number 2",
+      "Version Number 3"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "the calculation procedure version that would execute on 2/15/2020 at 12:00 PM is the one that has the start date time and end date time that include that date and time, and also has the highest priority among the enabled versions. In this case, only version number 4 meets these criteria, as it has a start date time of 2/1 /2020 12:00 AM, an end date time of 4/1/2020 12:00 AM, a priority of 1, and is enabled. The other versions either have a different start or end date time, a lower priority, or are not enabled."
+  },
+  {
+    "id": 15,
+    "category": "OmniScripts",
+    "text": "A developer needs to display read-only contact information in a OmniScript. The developer will format the information as a table, using merge codes to dynamically include first name, last name, street address, state, postal, code, and country from the data JSON.\nWhich OmniScript element should the developer use to meet this requirement?",
+    "options": [
+      "Rich text Area",
+      "Text area",
+      "Text Block",
+      "Edit Block"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A Text Block element allows the developer to display read-only text in a table format, using merge codes to dynamically include data from the data JSON. A Rich Text Area element is used to display formatted text with images and links. A Text Area element is used to display editable text in a single line or multiple lines. An Edit Block element is used to display editable fields in a form layout."
+  },
+  {
+    "id": 16,
+    "category": "Troubleshooting and Deployment",
+    "text": "Refer to the exhibit.\nA developer has configured an integration Procedure element with SEND/RESPONSETRANFORMATIONS as shown.\nAlternatively, how could the developer configure Additional input to send exactly the same data? Assume that the developer checked Send Only Additional input.\nA)\nB)\nC)",
+    "options": [
+      "Option A",
+      "Option B",
+      "Option C"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Option C is the correct way to configure Additional input to send exactly the same data as Input Data. The Additional input should have a key/value pair for each field in Input Data, and the value should be set to {{InputData.field}} for each field. This will pass the value of Input Data for each field to Additional input.\nQUESTIONNO: 23\nA healthcare company wants to enable its subscribers to add, edit, or delete dependents related to their policy Community portal. The developer on the project decides to use an MniScript.\nHow should the developer configure the OmniScript to providethis functionality?\nA. Use an Edit Block element configured with Remote Actions.\nB. Use an Edit Block element configured with SOQL statements.\nC. Use an Input Block element and a DataRaptor Post Action element.\nD. Use a Text Block element and a Remote Action element.\nAnswer: A\nAn Edit Block element configured with Remote Actions allows the developer to create a dynamic table that can display, add, edit, or delete records from a Salesforce object. The Remote Actions can be configured to perform CRUD operations on the object using SOQL or Apex."
+  },
+  {
+    "id": 17,
+    "category": "Integration Procedures",
+    "text": "An integration procedure contains a Remote Action element that calls a method of an APEX class. The method requires two fields are input: Account id and Product Id. The integration Procedure data JSON contains the following nodes:\nHow should the Remote Action element be configured to pass the data correctly to the method?",
+    "options": [
+      "Check the Send Only Additional Input checkbox, and the following/ value pairs to Additional input:",
+      "Set Return Only Additional Output to true, and add the following Key/Value pairs to additional input.",
+      "Check the DataRaptor Transform checkbox, and add the following Key/Value pairs to Output JSON Path:",
+      "Add the following to Send JSON Path: accountId: %Accountd% ProductId% Details Products%"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Checking the Send Only Additional Input checkbox allows the Remote Action element to send only the key /value pairs specified in Additional input to the Apex method. The Additional input should have the same keys as the method parameters, and the values should be set to {{InputData.node}} for each node. For example, AccountId: {{InputData.AccountId}} and ProductId: {{InputData.Details.Products}}."
+  },
+  {
+    "id": 18,
+    "category": "OmniScripts",
+    "text": "A developer is building an OmniScript and needs to retrieve data from a single field in aSalesforce record.\nWhich OmniScript element does this?",
+    "options": [
+      "Lookup",
+      "Select",
+      "HTTP Action",
+      "DataRaptor Post Action"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The Lookup element is used to retrieve data from a single field in a Salesforce record. The Lookup element allows the developer to specify the object, field, and filter criteria for the data retrieval. The Select element is used to display a list of options for the user to choose from. The HTTP Action element is used to send or receive data from an external system using HTTP methods. The DataRaptor Post Action element is used to create or update Salesforce records using a DataRaptor Transform."
+  },
+  {
+    "id": 19,
+    "category": "DataRaptors",
+    "text": "An OmniScript updates data from one Salesforce record, but when it completes, only some of the data is updated in Salesforce. A DataRaptor Load saves the data. What error could cause this behavior?\nChoose 2 answers",
+    "options": [
+      "The fields that are not updated are read only in Salesforce.",
+      "In the DataRaptor Load, in the Preview tab, the Record is from the wrong record type.",
+      "The input JSON paths In the DataRaptor Load do not match the JSON from the OmniScript.",
+      "ContextId is misspelled in the merge code that passes the Recordld to the DataRaptor"
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "explanation": "The input JSON paths In the DataRaptor Load must match the JSON from the OmniScript, otherwise the data will not be mapped correctly to the Salesforce fields. ContextId must be spelled correctly in the merge code that passes the Recordld to the DataRaptor, otherwise the DataRaptor will not be able to identify which record to update. The fields that are not updated are not necessarily read only in Salesforce, as they could be editable by other means. In the DataRaptor Load, in the Preview tab, the Record is from the wrong record type has no effect on updating data in Salesforce, as it is only used for testing purposes."
+  },
+  {
+    "id": 20,
+    "category": "Integration Procedures",
+    "text": "A developer is troubleshooting an Integration Procedure with two elements: A Remote Action named FetchCart and a Response Action named ResponseCart.\nIn Preview, what JSON node shows the data sent to the Response Action?",
+    "options": [
+      "FetchCart",
+      "Response",
+      "ResponseCartDebug",
+      "ResponseCart"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "In Preview, the JSON node that shows the data sent to the Response Action is the name of the Response Action itself. In this case, it is ResponseCart. The other nodes show either the input data or the output data of the Integration Procedure."
+  },
+  {
+    "id": 21,
+    "category": "OmniScripts",
+    "text": "A company wants to allow agents to send customers a quote for signature. The quote is a document created using a DocuSign template that has been prefilled with all of the quote details. The document will be emailed to one or more recipients for signature.\nHow should a developer configure this functionality in OmniScript?",
+    "options": [
+      "DocuSign Envelope Action",
+      "PDF Acwm",
+      "DocuSign Signature Action",
+      "Email Action"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A DocuSign Envelope Action can be used to create and send a document for signature using a DocuSign template. The developer can specify the template ID, recipient details, and prefill data in the action configuration"
+  },
+  {
+    "id": 22,
+    "category": "OmniScripts",
+    "text": "A developer needs to build a multi-step intake form. Each step must allow the user to cancel the intake at any time. The developer is using an LWC OmniScript to build the form.\nHow should the developer implement the cancel functionality for all steps using the LWC OmniScript Designer?",
+    "options": [
+      "Check the Enable Cancel checkbox in the Setup tab under Cancel Options.",
+      "Add a navigation Action inside each step and set the Component name to ‘’Cancel’’,",
+      "Add a navigation Action outside each step and set the Element Name to ‘’Cancel’’,",
+      "Add a navigation Action inside each step and set the Element Name to ‘’Cancel’’,"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Checking the Enable Cancel checkbox in the Setup tab under Cancel Options allows the developer to enable the cancel functionality for all steps in the OmniScript. The user can cancel the OmniScript at any time by clicking the Cancel button in the top right corner of the OmniScript. Adding a navigation Action inside each step is not necessary and would clutter the OmniScript design. Setting the Component name or Element Name to ‘’Cancel’’ has no effect on enabling the cancel functionality."
+  },
+  {
+    "id": 23,
+    "category": "FlexCards",
+    "text": "A developer is creating a Flex Card for a new Community page. The FlexCard will display case information along with action to close the case and update the case. And it will be styled using the Community’s theme.\nWhat must be developer do to configure the FlexCard for deployment in a community?",
+    "options": [
+      "Add the FlexCard’s API name to FlexCard Player component",
+      "Set the Target property in publishing Options to the Community page’’",
+      "Configure the Component visibility in the custom Component.",
+      "Set the Developer property in Card Configuration to ‘’Community’’"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The Target property in publishing Options determines where the FlexCard will be displayed. Setting it to the Community page will make the FlexCard available in the community"
+  },
+  {
+    "id": 24,
+    "category": "OmniScripts",
+    "text": "A customer sets up to LWC Omniscripts, one embedded into another. Account is set in a Set Values element in the parent Omniscript.\nThe AccountId set in the parent Omniscript is used to another Set Values element ContextAccountid in the embedded OmniScript. The embedded Omniscript is activated.\nWhile previewing the OmniScript flow from the parent, it is found that Account is set correctly in the parent OmniScript. However. ContextAccountId in the embedded OmniScript is not set with the AccountId from parent Omniscript. On previewing the embedded OmniScript individually, it is found that ContextAccountId is set correctly.\nWhat is the reason for this? Refer to the exhibit below.",
+    "options": [
+      "Both parent and embedded OmniScripts have the same element name for the Set values element.",
+      "A developer failed to include a Navigation Element to pass data from the parent OmniScript.",
+      "The LWC PubSub Message flag in the Set Values action of the parent has not been set.",
+      "The flag pass Data JSON in the parent OmniScript in not configured correctly."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The LWC PubSub Message flag in the Set Values action of the parent OmniScript enables the parent OmniScript to send data to the embedded OmniScript using a custom event. If this flag is not set, the data will not be passed to the embedded OmniScript."
+  },
+  {
+    "id": 25,
+    "category": "FlexCards",
+    "text": "A developer configures a FlexCard with a Data Mapper data source that uses the params.id as an input. When the developer clicks \"View Data\" on the FlexCard, valid data displays. However, when the developer previews the layout, the FlexCard does not display.\nWhat could cause this error?\nChoose 2 answers",
+    "options": [
+      "The RecordId in the Test Data Source Settings is for the wrong record type.",
+      "There is no Salesforce record for the FlexCard based on the RecordId in the layout's Test Data Source Settings.",
+      "The Data Node field for the FlexCard is empty.",
+      "The Attributes haven't been configured to pass the data to the fields."
+    ],
+    "correct": [
+      1,
+      2
+    ],
+    "explanation": "This scenario relates to FlexCard preview behavior and data mapping issues.\nB. There is no Salesforce record for the FlexCard based on the RecordId in the layout's Test Data Source Settings – If the test record does not exist, the FlexCard will not display any data during preview. This is a common setup mistake.\nC. The Data Node field for the FlexCard is empty – The Data Node field must be set correctly to match the JSON node where the expected data resides. If it is empty or incorrect, the FlexCard won’t bind data to UI elements.\nIncorrect Options:\nA. Even if the RecordId is from a different record type, as long as the data structure aligns, it would still render; it’s not a definitive reason for the card failing to display.\nD. Attributes are not required to display field values directly; they are used for passing data between cards or from context, not for direct field rendering.\nSalesforce OmniStudio # FlexCard Data Source Setup & Troubleshooting"
+  },
+  {
+    "id": 27,
+    "category": "OmniScripts",
+    "text": "A developer needs to retrieve data from an external system that stores policy data. The external system supports REST APIs to access and update thepolicies. Due to the volume of the policy data and peak hours of business, calls to the REST APIs sometimes take longer than expected to respond.\nThe developer creates an Integration Procedure to retrieve the policy data for use in an OmniScript.\nGiven theexternal system's known performance issues, which two configurations should be used to implement the call to the external system?\nChoose 2 answers",
+    "options": [
+      "Set the Timeout property on the HTTP Action in the Integration Procedure",
+      "Check the Chainable checkboxon the Integration Procedure Action in the OmniScript",
+      "Configure a Remote action with timeout settings of 120000",
+      "Check the Chain On Step checkbox on the HTTP Action in the Integration Procedure"
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "explanation": "The Timeout property on the HTTP Action in the Integration Procedure specifies how long to wait for a response from the external system before throwing an error. The Chain On Step checkbox on the HTTP Action in the Integration Procedure indicates that the next action should be executed only if the current action is successful. These two configurations should be used to implement the call to the external system given its known performance issues."
+  },
+  {
+    "id": 28,
+    "category": "FlexCards",
+    "text": "A developer needs to change some field labels on a FlexCard. The FlexCard is currently deployed to production. The developer that the best course of action is to version the FlexCard rather than cloning it.\nWhich factor would lead the developer to this decision?",
+    "options": [
+      "The new version of the FlexCard will be used in a new Console, and the current version of the FlexCard should remain unchanged.",
+      "Another team member is developing new actions, fields, and styling for the current version of the FlexCard.",
+      "The new and current versions will be displayed together on the same target.",
+      "All instances of the FlexCard must be updated with the changes."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Versioning a FlexCard allows the developer to make changes to the FlexCard without affecting the existing instances of the FlexCard. The developer can choose to update all instances of the FlexCard with the new version or keep them as they are. This is useful when the changes are minor and do not affect the functionality or layout of the FlexCard. Cloning a FlexCard creates a copy of the FlexCard with a new name and ID. The developer can make changes to the cloned FlexCard without affecting the original FlexCard. This is useful when the changes are major and require a different configuration or design of the FlexCard1. In this case, since all instances of the FlexCard must be updated with the changes, versioning is the best course of action."
+  },
+  {
+    "id": 29,
+    "category": "FlexCards",
+    "text": "A developer configures a Flexcard with a DataRaptor data source that uses the params.id as an. When the developer clicks Views Data on the FlexCard, valid data displays. However, when the developer previews the layout, the FlexCard does not display. What could cause this error?\nChoose 2 answers",
+    "options": [
+      "The Data Node field for the FlexCard is empty.",
+      "The Record Id in the Test Data Source settings ins for the wrong record type.",
+      "The attribute hasn’t been configured to pass the data to the fields.",
+      "There is not Salesforce record for the FlexCard based on the Record Id in the layout’s Test Data Source Settings."
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "explanation": "The Data Node field for the FlexCard is required to specify which data source will be used to populate the FlexCard. If it is empty, the FlexCard will not display any data. The Record Id in the Test Data Source settings is used to preview the layout with a specific record. If there is no Salesforce record for that Record Id, the FlexCard will not display any data either."
+  },
+  {
+    "id": 30,
+    "category": "OmniScripts",
+    "text": "Refer to the exhibit below. What JSON from the DRGetContactDeteils action would display all six values correctly shown? BlkCases is a Repeat Block, and the names of the elements are the same as the label names without spaces.\nA)\nB)\nC)\nD)",
+    "options": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "According to the OmniScript Data JSON page, the OmniScript structure JSON defines the data elements and their properties that are used in an OmniScript. The exhibit shows an OmniScript structure JSON with six elements: ContactName, ContactPhone, ContactEmail, CaseNumber, CaseSubject, and CaseStatus. The DRGetContactDetails action is a DataRaptor Extract action that retrieves data from the Contact and Case objects in Salesforce. The BlkCases element is a Repeat Block that displays a list of cases related to the contact. Therefore, the JSON from the DRGetContactDetails action that would display all six values correctly shown is option A, which has the following structure:\nThe other options have different structures that do not match the OmniScript structure shown."
+  },
+  {
+    "id": 31,
+    "category": "OmniScripts",
+    "text": "Refer to the exhibit.\nA developer creates an OmniScript display FirstName, LastName, and BirthDate of a contact using a Type Ahead Block. The DataRaptor used in the Type Ahead has been tested and fetches the correct data.\nWhen previewing Omniscript, the developer enters a name in the Type Ahead and makes a selection of a contact from the list. However, the text fields FirstName. LastName, and BirthDate are not getting populated with the data.\nWhat is the reason that the fields fail to display the fetched data?",
+    "options": [
+      "Lookup Mode is not selected in the properties of the Type A Head Block.",
+      "Use Data JSON is not selected in the properties of the Type Ahead Block.",
+      "FirstName, LastName, and Birthdate are not placed inside the Type ahead Block.",
+      "The Typeghead ley is not in the correct format"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The FirstName, LastName, and BirthDate fields should be placed inside the Type Ahead Block, so that they can receive the data from the selected record in the Type Ahead list. The Type Ahead Block has a Data JSON Path property that specifies the path to the data node that contains the record fields. For example, if the Data\nJSON Path is set to Contact, then the FirstName field should have a Value property set to {{Contact. FirstName}}."
+  },
+  {
+    "id": 32,
+    "category": "OmniScripts",
+    "text": "A developer is configuring the API URL in an HTTP Action element within an Integration procedure.\nWhat is the merge code syntax for passing a Date node from an element named SetValues in the URL?",
+    "options": [
+      "x%SetValues.Date%",
+      "(‘ Setvalues’] [ ‘Date’]",
+      "%SetValues Date",
+      "{(SetValues. Date)}"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The correct syntax for merge codes in Integration Procedure is {(NodeName)}, where NodeName is the name of the JSON node in the data source. The other options are either missing the parentheses or using incorrect symbols."
+  },
+  {
+    "id": 33,
+    "category": "DataRaptors",
+    "text": "A developer needs to transform contact data into a JSON array.\nGiven the input JSON shown above, what are two ways a developer could configure a DATA Raptor transform to achieve the expected Output JSON? Choose 2 answers",
+    "options": [
+      "Use a formula LIST(Contact), and add the output of the formula as the input in the Transform tab.",
+      "Set the Input JSON path as List(Contact) and the Output JSON Path as Contact.",
+      "Set the Input JSON Path as Contact the out JSON Path as Contact and the output Data type as List.",
+      "Set the input JSON Path as Contact and the OutPut JSON Path as List (Contact)"
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "explanation": "A DataRaptor Transform can be used to transform data from one format to another, such as JSON, XML, or CSV. The developer can specify the input and output paths for each field in the Transform tab. The developer can also use formulas to manipulate data in the Formula tab1. To transform contact data into a JSON array, the developer can use either of these methods:\nUse a formula LIST(Contact), and add the output of the formula as the input in the Transform tab. This will create a list of contact objects from the input JSON and output it as a JSON array.\nSet the Input JSON Path as Contact, the Output JSON Path as Contact, and the Output Data Type as List. This will output each contact object as an element of a JSON array."
+  },
+  {
+    "id": 34,
+    "category": "OmniScripts",
+    "text": "Which JSON from the DRGetAccountDetails action would display all six values correctly in the Omniscript structure shown?\nBlkContacts is a Repeat Block.",
+    "options": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "From the OmniStudio OmniScript Documentation:\nA Repeat Block (like BlkContacts) expects an array of objects.\nEach item in the array must contain fields that exactly match the UI elements inside the block.\nThe parent JSON must include any top-level values used by individual input fields (like AccountName, AccountPhone).\nWhy the Other Options Are Incorrect:\nB. Uses Contacts instead of BlkContacts, and is incomplete/malformed.\nC. Repeats keys at the same level instead of using an array structure. This causes the data to overwrite and fail to display properly.\nD. Uses incorrect keys like \"Name\" and \"Phone\" instead of expected \"ContactName\" and \"ContactPhone\", breaking field binding.\nReference:\nSalesforce OmniStudio Developer Guide # OmniScript Repeat Blocks & Data JSON Structure\nDataRaptor Extract Output # Mapping JSON for OmniScripts"
+  },
+  {
+    "id": 35,
+    "category": "OmniScripts",
+    "text": "Users receive an APEC CPU limit Exceeded error when running an OmniScript in a Salesfoce Community. The OmniScript includes an Integration Procedure that contains two DataRaptors.\nWhich two Location should the developer check to troubleshoot the issue?\nChoose 2 answers",
+    "options": [
+      "Script configuration",
+      "Community logs",
+      "DataRaptor configuration",
+      "Action Debugger"
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "explanation": "According to the Troubleshoot Flow Errors page, one way to troubleshoot errors is to “check the debug logs for the community”. Another way is to use the Action Debugger tool, which “lets you test and debug actions in OmniStudio”."
+  },
+  {
+    "id": 36,
+    "category": "FlexCards",
+    "text": "A developer creates a FlexCard with five state elements. For of the stateshave a condition. To test the FlexCard, the developer previews it using sample data that causes two of the states to have true conditions.\nIn this scenario, how will the developer know which state will display?",
+    "options": [
+      "The first state with true conditions sequence closest to the top of the FlexCard canvas will display.",
+      "The first state with true nested condition, regardless of sequence in the FlexCard canvas, will display",
+      "The state sequenced first in the FlexCard canvas will display.",
+      "The first state with a true AND condition, regardless of sequence in the FlexCard canvas, will display."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "According to the OmniStudio Developer Guide, “If multiple states have true conditions, the state that is closest to the top of the FlexCard canvas displays.” Therefore, the correct answer is A."
+  },
+  {
+    "id": 37,
+    "category": "DataRaptors",
+    "text": "Which two in an integration Procedure or DataRaptor can execute a function like CONCAT or DATEDIFF?\nChoose 2 answers",
+    "options": [
+      "In a Set Values Action in a Value field.",
+      "In a DataRaptor in an Output Tab Output JSON Path.",
+      "In a DataRaptor Action in an Input Parameters value field.",
+      "In a Remote Action m an Additional Output value field."
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "explanation": "A Set Values Action in a Value field and a Remote Action in an Additional Output value field can execute a function like CONCAT or DATEDIFF by using the syntax {{function(parameters)}}. For example, {{CONCAT(‘Hello’, ‘World’)}} or {{DATEDIFF(‘2021-01-01’, ‘2021-01-31’)}}."
+  },
+  {
+    "id": 38,
+    "category": "Integration Procedures",
+    "text": "Refer to the exhibit below. In this Integration Procedure structure, what Send JSON Path would you use to send the output of the ActionZ element to a Response Action?",
+    "options": [
+      "BlockX.BlockYActionZ",
+      "ActionZ:BlockY:BlockX",
+      "ActionZ:BlockY:BlockX",
+      "BlockX:BlockY:ActionAZ"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The Send JSON Path syntax for accessing an element from an Integration Procedure structure is BlockName. ElementName. In this case, the BlockName is BlockX and the ElementName is ActionZ. The colon (:) is used to separate the input and output parameters, not the block and element names. The order of the block and element names should follow the hierarchy of the structure, from top to bottom."
+  },
+  {
+    "id": 39,
+    "category": "OmniScripts",
+    "text": "A developer is building an OmniScript and needs to save to Salesforce and to an AWS Order Management system.\nWhich OmniScript element could save all of this data?",
+    "options": [
+      "DataRaptor Post Action",
+      "HTTP Action",
+      "Integration Procedure Action",
+      "DataRaptor Load Action"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "An Integration Procedure Action can execute an Integration Procedure that contains multiple elements, such as DataRaptor Actions, HTTP Actions, or other Integration Procedure Actions. This can be used to save data to multiple systems, such as Salesforce and AWS Order Management, in one OmniScript element."
+  },
+  {
+    "id": 40,
+    "category": "OmniScripts",
+    "text": "A customer sets up two LWC OmniScripts, one embedded into another. AccountId is set in a Set Values element in the parent OmniScript. The Accountid set in the parent OmniScript is used to set another Set values element ContextAccountId in the emvedded OmniScript. The embedded OmniScript is activated.\nWhile previewing the OmniScript flow from the parent, it is found that Account I set correct in the parent OmniScript. However, ContextAccount in the embedded OmniScript is not set with the Accountid from parent OmniScript. On previewing the embedded OmniScript individually. It is found that ContextAccountId is set correctly.\nWhat is the reason for this? Refer to the exhibit below.",
+    "options": [
+      "The WLC PubSub Messge flag in the Set Values action of the parent OmniScript has not been set.",
+      "The flag passData.JSON in the parent OmniScript in not configured correctly.",
+      "A developer failed to includea Navigate Action Element to pass data from the parent OmniScript.",
+      "Both parent and embedded OmniScripts have the same element name for the Set Values element."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "The LWC PubSub Message flag in the Set Values action of the parent OmniScript enables the parent OmniScript to send data to the embedded OmniScript using a custom event. If this flag is not set, the data will not be passed to the embedded OmniScript"
+  },
+  {
+    "id": 41,
+    "category": "Calculation Procedures and Matrices",
+    "text": "Refer to the exhibit.\nAll inputs to the Calculation Matric are set correctly.\nThe Calculation Matrix has the following input:\nWhat is the output?",
+    "options": [
+      "Null",
+      "13.99",
+      "12.99,13.99",
+      "12.99"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "According to the Calculation Matrix Overview page, a Calculation Matrix is “a lookup table that takes an input and returns an output”. In this case, the input is the ProductCode and the output is the Price. The exhibit shows a Calculation Matrix with four rows, each with a different ProductCode and Price. The input given is ProductCode: HRA3320, which matches the second row of the matrix. Therefore, the output is Price: 13.99, which is the value in the same row."
+  },
+  {
+    "id": 42,
+    "category": "FlexCards",
+    "text": "A developer has a requirement to create a child FlexCard that contains all of its parent FlexCard’s records In a Datable How should the developer configure the parent FlexCard’s Node?",
+    "options": [
+      "{Records {0}}",
+      "{Records}",
+      "{Params, records}",
+      "{Recorded}"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The Node field for the parent FlexCard should be set to {Records}, which is an array of all the records retrieved by the parent FlexCard data source. This will allow the child FlexCard to access the records and display them in a DataTable."
+  },
+  {
+    "id": 43,
+    "category": "Troubleshooting and Deployment",
+    "text": "Refer to the exhibit below. A developer has configured an Integration Procedure element with SEND /RESPONSE TRANSFORMATIONS as shown.\nAlternatively, how could the developer configure Additional Input tosend exactly the same data? Assume that the developer checked Send Only Additional Input.\nA)\nB)\nC)\nD)",
+    "options": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The Additional Input property allows the developer to specify additional input parameters to be sent to the Integration Procedure element. The input parameters can be specified as a JSON object or as a list of key-\nvalue pairs. If the developer checked Send Only Additional Input, then only the input parameters specified in Additional Input are sent, and the SEND/RESPONSE TRANSFORMATIONS are ignored. Therefore, the developer needs to specify the same input parameters as in the SEND/RESPONSE TRANSFORMATIONS in Additional Input. Option C shows how to do this using a JSON object with two properties: “DBExtractAction: Account” and “DBExtractAction:SecondaryAccount”. The values of these properties are the same as in the SEND/RESPONSE TRANSFORMATIONS."
+  },
+  {
+    "id": 44,
+    "category": "OmniScripts",
+    "text": "Which two of these options can a developer use to retrieve data from a Salesforce object?\nChoose 2 answers",
+    "options": [
+      "Data Mapper Extract Action",
+      "Data Mapper Post Action",
+      "Lookup Input Element",
+      "Data Mapper Load Action"
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "explanation": "To retrieve (read) data from Salesforce objects:\nA. Data Mapper Extract Action – Correct. A DataRaptor Extract is specifically used to retrieve data from Salesforce, based on input parameters or context.\nC. Lookup Input Element – Correct. This is used within OmniScripts to look up a record by matching input data, essentially performing a read operation.\nIncorrect Options:\nB. DataRaptor Post is not a valid DataRaptor type.\nD. DataRaptor Load Action is used for writing/updating data, not retrieving it.\nSalesforce OmniStudio Guide # DataRaptor Types and Lookup Input Element Usage"
+  },
+  {
+    "id": 45,
+    "category": "DataRaptors",
+    "text": "A customer has a new Engagement Manager who is going to be the new Primary Contact for the Account.\nWhat type of mapping does a DataRaptor Load use to create the new contact and then add it as the new Primary Contact?",
+    "options": [
+      "Relationship Query",
+      "Linked Mapping",
+      "Lookup Mapping",
+      "Lookup Key"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "According to the DataRaptor Load Overview page, a Linked Mapping is used to “create or update multiple records in different objects that are related by lookup fields”."
+  },
+  {
+    "id": 46,
+    "category": "FlexCards",
+    "text": "A developer needs to display the following information together on one FlexCard:\n* Account name, address, phone number, website\n* Primary contact first name, contact name, address, phone number, email\nThe account information must always be visible, and the contact information should only be visible as needed by the user.\nWhat approach should the developer use to display the contact information on the card?",
+    "options": [
+      "Use a Data table element",
+      "Set the class’’ collapsible’’ on the block element",
+      "Set the collapsible property on the block element",
+      "Use a conditional FlexCard State"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Setting the collapsible property on the block element allows the user to expand or collapse the block as needed. Using a Data table element is not suitable for displaying contact information. Setting the class’’ collapsible’’ on the block element has no effect. Using a conditional FlexCard State requires a condition to be met, not a user choice."
+  },
+  {
+    "id": 47,
+    "category": "Troubleshooting and Deployment",
+    "text": "In an OmnoScript, a developer needs to configure a Disclosure element to require user input only if the user already checked a Non-Disclosure Agreement Checkbox.\nHow should the developer configure the conditional view to meet this requirement?",
+    "options": [
+      "Show element if true",
+      "Disable read only if true",
+      "Set element to optional if false",
+      "Set element to require if true"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "Setting the element to require if true allows the developer to configure a Disclosure element to require user input only if a condition is met. In this case, the condition is that the user already checked a Non-Disclosure Agreement Checkbox. The other options are either incorrect or irrelevant for this requirement."
+  },
+  {
+    "id": 48,
+    "category": "FlexCards",
+    "text": "Refer to the exhibit.\nThe card layout uses an integration Procedure as a data source. The cards use the layout data source.\nWhich JSON data structure supports this card layout and follows best practices?\nA)\nB)\nC)",
+    "options": [
+      "Option A",
+      "Option B",
+      "Option C"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The JSON data structure in option C supports the card layout and follows best practices. It has a list of objects, each representing a product, with the properties “ProductCode”, “ProductName”, “ProductDescription”, and “ProductPrice”. These properties match the fields in the card layout. The JSON data structure also follows the naming convention of using camel case for property names. The JSON data structures in options A and B do not match the fields in the card layout and do not follow the naming convention."
+  },
+  {
+    "id": 49,
+    "category": "DataRaptors",
+    "text": "A developer needs to build a DataRaptor Transform to send current weather to both an OmniScript Card Layout. Which of these samples would be valid for the Expected Output JSON?\nA)\nB)\nC)\nD)",
+    "options": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "According to the Transform External Data Unit, the Expected Output JSON should match the Output Path of the DataRaptor Transform. In option D, the Output Path is Current:CityState, which matches the Expected Output JSON. The other options have different Output Paths that do not match the Expected Output JSON. Therefore, the correct answer is D."
+  },
+  {
+    "id": 50,
+    "category": "Integration Procedures",
+    "text": "Which two fields in an Integration Procedure can use a function like CONCAT or DATEDIFF?\nChoose 2 answers",
+    "options": [
+      "In Procedure Configuration, in a Tracking Custom Data value field.",
+      "In a Remote Action, in a Remote Options value field.",
+      "In a Remote Action, in an Additional Output value field.",
+      "In a Response Action, in an Additional input value field."
+    ],
+    "correct": [
+      2,
+      3
+    ],
+    "explanation": "According to the Integration Procedure Actions page, a Remote Action can use a function in an Additional Output value field or in a Remote Options value field. According to the Response Actions page, a Response Action can use a function in an Additional Input value field."
+  },
+  {
+    "id": 51,
+    "category": "DataRaptors",
+    "text": "A developer needs to create DataRaptor to retrieve the name of an account for a contact.\nFollowing best practices, how should a developer configure the extraction steps?",
+    "options": [
+      "Define an extraction step for the Contact object and set the Extract JSON Path to Contact Account.Name",
+      "Define extraction steps for the Contact and the Account objects, and set the Extract JSON Path to Contact Account.Name",
+      "Define extraction steps for the Contact and the Account objects, and set the Extract 3SON Path to Account.Name",
+      "Define an extractionstep for the Account object, and set the Extract JSON Path to AccountContact. Name"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "A DataRaptor Extract can retrieve data from multiple objects using extraction steps and JSON paths. However, if the data is from a single object, only one extraction step is needed. The Extract JSON Path can use dot notation to access related fields from that object, such as Contact.Account.Name."
+  },
+  {
+    "id": 52,
+    "category": "Troubleshooting and Deployment",
+    "text": "Refer to the exhibit below.\nWhat is the reason that the fields fail to display the fetched data?",
+    "options": [
+      "Lookup Mode is selected in the properties of the Type Ahead Block.",
+      "FirstName, LastName, and BirthDate are not placed inside the Type Ahead Block.",
+      "The typeHead key is not in the correct format.",
+      "Use Data JSON is Not selected in the properties of the Type Ahead Block."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The Use Data JSON property must be selected in the properties of the Type Ahead Block in order to display the fetched data in the fields. The Lookup Mode property is used to specify the type of lookup to perform. The FirstName, LastName, and BirthDate fields can be placed inside or outside the Type Ahead Block. The typeHead key is in the correct format."
+  },
+  {
+    "id": 53,
+    "category": "Integration Procedures",
+    "text": "Why would a developer clone an Integration Procedure instead of versioning it?",
+    "options": [
+      "The new Integration Procedure uses a Cache Block.",
+      "The new Integration Procedure it replacing stub data.",
+      "The new Integration Procedure will be used independently",
+      "The new Integration Procedure is Chainable."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Cloning an Integration Procedure creates a copy of it that can be modified and used independently from the original one. This is useful when the new Integration Procedure has a different purpose or functionality than the original one"
+  },
+  {
+    "id": 54,
+    "category": "DataRaptors",
+    "text": "A developer creates an Integration Procedure with a Set Values and a DataRaptor Extract Action that requires AccountId as a key. When the developer previews the Integration Procedure, thedeveloper enters the AccountId correctly and execute the Preview. The developer sees the data extract by the DataRaptor in the Debug Log, but the response is empty.\nWhat is the likely cause of this issue?",
+    "options": [
+      "The DataRaptor Action did not have the add response Ro Response JSON property set to true.",
+      "The Response cannot be previewed directly.",
+      "A Response Action was not added to the integration Procedure.",
+      "The AccountId used for the preview is invalid."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "According to the OmniStudio Developer Guide, “To return a response from an Integration Procedure, add a Response action as the last action in your Integration Procedure.” Therefore, the correct answer is C."
+  },
+  {
+    "id": 55,
+    "category": "OmniScripts",
+    "text": "Refer to the exhibit.\nWhat JSON code correct represent the step in the OmniScript Structure panel shown?\nA)\nB)\nC)\nD)",
+    "options": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "D.  Option D"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "According to the OmniScript Data JSON page, the OmniScript structure JSON defines the data elements and their properties that are used in an OmniScript. The exhibit shows an OmniScript structure JSON with three elements: Step, Block, and Telephone. The Step element is an empty object, the Block element is an object with two properties: Text and Telephone, and the Telephone element is a string. Therefore, the JSON code that correctly represents the step in the OmniScript Structure panel shown is option C, which has the following structure:\nThe other options have different structures that do not match the OmniScript structure shown. Therefore, the correct answer is C."
+  },
+  {
+    "id": 56,
+    "category": "OmniScripts",
+    "text": "Refer to the exhibit below. What JSON code correctly represents the step in the OmniScript Structure panel shown?\nA)\nB)\nC)",
+    "options": [
+      "Option",
+      "Option",
+      "Option"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The JSON code correctly represents the step in the OmniScript Structure panel shown. The JSON code has the following properties:\nThe type is “Step”, which indicates that this is a step element in the OmniScript.\nThe label is “Step 1”, which matches the label shown in the panel.\nThe name is “Step1”, which matches the name shown in the panel.\nThe elements property is an array that contains one element, which is a text field.\nThe text field element has the following properties:\nThe type is “Text”, which indicates that this is a text field element.\nThe label is “Text Field 1”, which matches the label shown in the panel.\nThe name is “TextField1”, which matches the name shown in the panel.\nThe value property is an empty string, which indicates that this text field has no default value."
+  },
+  {
+    "id": 57,
+    "category": "OmniScripts",
+    "text": "An OmniScript updates data from one Salesforce record, but when it completes, only some of the data is updated in Salesforce. A Data Mapper Load saves the data. What error could cause this behavior?\nChoose 2 answers",
+    "options": [
+      "The Input JSON paths in the Data Mapper Load do not match the JSON sent from the OmniScript.",
+      "The fields that are not updated are read-only in Salesforce.",
+      "In the Data Mapper Load, in the preview tab, the RecordId is from the wrong record type.",
+      "ContextId is misspelled in the merge code that passes the RecordId to the Data Mapper."
+    ],
+    "correct": [
+      0,
+      1
+    ],
+    "explanation": "According to the Salesforce OmniStudio DataRaptor documentation, specifically under DataRaptor Load Best Practices and Common Issues:\nA. “The Input JSON paths in the Data Mapper Load do not match the JSON sent from the OmniScript.” This is a common configuration issue. If the paths between the OmniScript's structure and the DataRaptor Load mapping are mismatched, fields may not map correctly, resulting in partial updates or no updates.\nB. “The fields that are not updated are read-only in Salesforce.”If a field is Read-Only at the field-level security (FLS) or object schema, DataRaptor Load will not be able to write to it, which explains why only some data is updated.\nIncorrect Options:\nC. The RecordId from the wrong record type would typically cause a complete failure, not a partial update.\nD. A misspelled ContextId could prevent data from being linked correctly, but this is less likely to cause partial field-level issues, and more likely to affect record association.\nSalesforce OmniStudio Developer Guide # DataRaptor Load # Troubleshooting\nSalesforce Help Documentation: OmniStudio DataRaptor Best Practices"
+  },
+  {
+    "id": 58,
+    "category": "Calculation Procedures and Matrices",
+    "text": "A developer needs to configure a calculation procedure to calculate the sum of the entire base price.\nWhat is the most efficient way for the developer to meet this requirement?",
+    "options": [
+      "Create a Postprocessor apex class to calculate the sum.",
+      "Add an Aggregation Step as SUM (BasePrice)",
+      "Add A Calculation Step as SUM (BasePrice).",
+      "Create a Preprocessor class to calculate the sum"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "he Aggregation Step in a calculation procedure allows the developer to perform aggregate functions such as SUM, COUNT, MIN, MAX, and AVG on the output of a previous step. The developer can use this step to calculate the sum of the entire base price by specifying the field name and the aggregation function"
+  },
+  {
+    "id": 59,
+    "category": "FlexCards",
+    "text": "A developer creates an OmniScript to update billing information. After analyzing the different types of customer interactions that occur at the company, the developer determines updating billing information should be included in the majority of customer interactions, which are represented by more than 20 different FlexCards.\nWhat is the most efficient way for the developer to configure the action that invokes the OmniScript?",
+    "options": [
+      "As an OS Action",
+      "As a Custom Action",
+      "As an OmniStudio Action",
+      "As a Lightning Action"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "An OS Action is the most efficient way to configure the action that invokes the OmniScript, as it allows the developer to reuse the same OmniScript across multiple FlexCards without creating separate actions for each one. A Custom Action is used to invoke a custom Apex class or Lightning web component. An OmniStudio Action is used to invoke an Integration Procedure or a Calculation Procedure. A Lightning Action is used to invoke a Lightning component or a Visualforce page."
+  },
+  {
+    "id": 60,
+    "category": "Calculation Procedures and Matrices",
+    "text": "A developer needs to use the CONTIF function to process data entered by the user in an OmniScript. The output of the function needs to be displayed to the user immediately in the current step.\nBased on best practice, what element should the developer use this function in?",
+    "options": [
+      "A Calculation Action element",
+      "A Set Values element",
+      "A formula element",
+      "A Range element"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "A formula element allows the developer to define formulas using functions and operators to manipulate data in an OmniScript. The output of the formula element can be displayed to the user immediately in the current step using a display element. The CONTIF function counts how many times a value appears in a list1. A Calculation Action element executes a calculation procedure and returns the output as a JSON object. A Set Values element assigns values to variables or fields in an OmniScript. A Range element defines a range of values for a variable or field in an OmniScript1. Based on best practice, a formula element is the most suitable element to use the CONTIF function in this scenario."
+  },
+  {
+    "id": 61,
+    "category": "Integration Procedures",
+    "text": "Which two fields in an Integration Procedure or Data Mapper can execute a function like CONCAT or DATEDIFF?\nChoose 2 answers",
+    "options": [
+      "In a Data Mapper in an Output Tab Output JSON Path",
+      "In a Set Values Action in a Value field",
+      "In a Data Mapper Action in an Input Parameters value field",
+      "In a Remote Action in an Additional Output value field"
+    ],
+    "correct": [
+      1,
+      2
+    ],
+    "explanation": "Functions like CONCAT, DATEDIFF, and IF are supported in value fields where expressions can be parsed at runtime.\nB. In a Set Values Action in a Value field – Correct. The Set Values element supports expression functions in its Value field, allowing for real-time evaluation during IP execution.\nC. In a Data Mapper Action in an Input Parameters value field – Correct. Input Parameters to DataRaptors in Integration Procedures can use expression logic to dynamically compute and pass values.\nIncorrect Options:\nA. Output JSON Path in DataRaptor is for structural mapping, not function execution.\nD. Remote Action Output fields typically receive data, not compute it.\nSalesforce OmniStudio Developer Guide # Expression Functions in Integration Procedures"
+  },
+  {
+    "id": 62,
+    "category": "DataRaptors",
+    "text": "Refer to the exhibit below. What is the merge code needed for this Integration Procedure structure to pass a CaseData node from the HTTP Action's output to the DataRaptor Transform Action?",
+    "options": [
+      "%HTTPGetDetails:CaseData%",
+      "%DRXformCaseData: CaseData%",
+      "{{ HTTPGetCaseDetails:CaseData}}",
+      "{{CaseData}}"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The merge code syntax for accessing a node from an Integration Procedure output is {{ProcedureName: NodeName}}. In this case, the ProcedureName is HTTPGetCaseDetails and the NodeName is CaseData. The % sign is used for single-value merge codes, not node merge codes. The $ sign is used for variables, not merge codes."
+  },
+  {
+    "id": 63,
+    "category": "FlexCards",
+    "text": "A developer has a requirement to create a child FlexCard that contain all of its parent FlexCard’s records in a Datatable.",
+    "options": [
+      "{Records[0]}",
+      "{Records}",
+      "{Params records}",
+      "{recordId}"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The correct syntax for passing all of the parent FlexCard’s records to a child FlexCard is {Records}, which represents an array of records. The other options are incorrect because they either use an invalid syntax or refer to a single record instead of an array of records."
+  },
+  {
+    "id": 64,
+    "category": "DataRaptors",
+    "text": "A developer needs to configure a DataRaptor to retrieve data from a single object. The structure of the output data does not need to be changed.\nFollowing best practices, which type of DataRaptor should the developer use?",
+    "options": [
+      "DataRaptor Transform",
+      "DataRaptor Extract",
+      "DataRaptor Load",
+      "DataRaptor Turbo Extract"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "A DataRaptor Turbo Extract is a simplified version of a DataRaptor Extract that can retrieve data from a single object without changing the structure of the output data. It is suitable for this scenario because the developer does not need to transform or load the data"
+  },
+  {
+    "id": 65,
+    "category": "OmniScripts",
+    "text": "In an Integration Procedure, a developer needs to perform a multi-step calculation on every element of an array.\nBased on best practices, what two methods are recommended?\nChoose 2 answers",
+    "options": [
+      "Use a List Action to merge the array elements together.",
+      "Use a Calculation Action to call a Calculation Procedure.",
+      "Use a Set Values Element inside a Loop Block.",
+      "Use a Matrix Action to call a Calculation Matrix."
+    ],
+    "correct": [
+      1,
+      3
+    ],
+    "explanation": "According to the Integration Procedure Actions page, a Calculation Action can be used to “call a Calculation Procedure that performs calculations on input data” and a Matrix Action can be used to “call a Calculation Matrix that performs calculations on input data”."
+  },
+  {
+    "id": 66,
+    "category": "OmniScripts",
+    "text": "Refer to the exhibit.\nWhat JSON from the DRGetAccountDetails action would display all six values correctly in the OmniScript structure shown? BlkContacts is a Repeat Block.\nA)\nB)\nC)\nD)",
+    "options": [
+      "Option A",
+      "Option B",
+      "Option C",
+      "Option D"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "According to the OmniScript Data JSON page, the OmniScript structure JSON defines the data elements and their properties that are used in an OmniScript. The exhibit shows an OmniScript structure JSON with six elements: AccountName, AccountNumber, AccountType, AccountOwner, ContactName, and ContactPhone. The DRGetAccountDetails action is a DataRaptor Extract action that retrieves data from the Account and Contact objects in Salesforce. The BlkContacts element is a Repeat Block that displays a list of contacts related to the account. Therefore, the JSON from the DRGetAccountDetails action that would display all six values correctly in the OmniScript structure shown is option C, which has the following structure:\n{ The other options have different structures that do not match the OmniScript structure shown. Therefore, the correct answer is C."
+  },
+  {
+    "id": 67,
+    "category": "FlexCards",
+    "text": "When launching an OmniScript from an action on a FlexCard, the OmniScript displays, but no Salesforce data is populated:\nWhich two errors could cause this behavior?\nChoose 2 answers\nChoose 2 answers",
+    "options": [
+      "The Id Field for Actions in the FlexCard is blank.",
+      "There is no active version of the Data Raptor Extract.",
+      "There is non active version of the OmniScript",
+      "In the DataRaptor Extract Action, the Input Parameters Filter Value is misspelled."
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "explanation": "The Id Field for Actions in the FlexCard specifies which field from the FlexCard data source will be used as the record ID for the OmniScript. If this field is blank, the OmniScript will not receive any record ID and will not be able to retrieve any Salesforce data. In the DataRaptor Extract Action, the Input Parameters Filter\nValue determines how to filter the data based on the record ID. If this value is misspelled, the DataRaptor Extract will not be able to match the record ID and will not return any data."
+  },
+  {
+    "id": 68,
+    "category": "OmniScripts",
+    "text": "An OmniScript displays data from an API using Integration Procedure, but some of the data is missing.\nWhich two configuration errors could cause this? Choose 2 answers",
+    "options": [
+      "The element name for the missing data does not match the JSON node key in the Integration Procedure Response.",
+      "The Integration Procedure Preview Input Parameters do not match the JSON sent from the OmniScript.",
+      "The JSOW sent from the Integration Procedure Action does not match any of the Original Input for the Integration Procedure",
+      "The missing data is trimmed in the Integration Procedure Action Response JSON Path."
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "explanation": "The element name for the missing data must match the JSON node key in the Integration Procedure Response, otherwise the data will not be mapped correctly. The JSON sent from the Integration Procedure Action must match one of the Original Input for the Integration Procedure, otherwise the Integration Procedure will not execute properly. The Integration Procedure Preview Input Parameters and the Response JSON Path have no effect on displaying data in OmniScript."
+  },
+  {
+    "id": 69,
+    "category": "FlexCards",
+    "text": "A developer is creating a FlexCard and needs to display additional information using a Flyout.\nWhich two types of components can the developer embed in the flyout?\nChoose 2 answer",
+    "options": [
+      "An OmniScript",
+      "An Integration Procedure",
+      "A DataRaptor",
+      "A Child FlexCard"
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "explanation": "An OmniScript and a Child FlexCard are both valid components that can be embedded in a flyout. An Integration Procedure and a DataRaptor are not components, but actions that can be performed within an OmniScript or a FlexCard."
+  },
+  {
+    "id": 70,
+    "category": "DataRaptors",
+    "text": "What should a developer's first step be when troubleshooting whether a DataRaptor Extract is retrieving data?",
+    "options": [
+      "Go to the Lightning Console and reload the page to test.",
+      "Go to the PREVIEW tab In OmniScript to test.",
+      "Deactivate the card and layout, and go to the PREVIEW tab for the card to test.",
+      "Add a key/value pair in the DataRaptor to test it."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The PREVIEW tab in OmniScript allows the developer to test the DataRaptor Extract by providing a record ID and viewing the output data. This is a quick and easy way to troubleshoot whether the DataRaptor Extract is retrieving data correctly."
+  },
+  {
+    "id": 71,
+    "category": "OmniScripts",
+    "text": "A developer is configuring an Integration Procedure Action in an OmniScript. The OmniScript needs a JSON response from the Integration Procedure but does not need to wait for the response for the user to proceed.\nWhich feature should the developer enable?",
+    "options": [
+      "Use Future",
+      "Invoke Mode Non-Blocking",
+      "Invoke Mode Fire and Forget",
+      "Toast Completion"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "In OmniStudio, the Invoke Mode: Fire and Forget setting allows an OmniScript to call an Integration Procedure asynchronously, meaning it does not wait for the response to complete before continuing user interaction.\nC. Invoke Mode Fire and Forget – This is the correct setting. It’s designed specifically for use cases where the user experience should not be blocked by backend processing.\nIncorrect Options:\nA. Use Future is not a valid OmniScript configuration option.\nB. Invoke Mode Non-Blocking is not an official setting in OmniStudio terminology.\nD. Toast Completion is a UI notification setting and does not impact execution behavior.\nOmniStudio Developer Guide # Integration Procedure Actions in OmniScripts"
+  },
+  {
+    "id": 72,
+    "category": "Troubleshooting and Deployment",
+    "text": "A developer needs to configure a Data Mapper to retrieve data from a single object. The structure of the output data does not need to be changed.\nFollowing best practices, which type of Data Mapper should the developer use?",
+    "options": [
+      "Data Mapper Load",
+      "Data Mapper Transform",
+      "Data Mapper Extract",
+      "Data Mapper Turbo Extract"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The correct answer is D. Data Mapper Turbo Extract, based on best practices in the official OmniStudio documentation.\nFrom the OmniStudio Developer Guide # DataRaptors # Turbo Extract:\nDataRaptor Turbo Extract is a lightweight, high-performance extract designed specifically for retrieving data from a single Salesforce object, where no data transformation or complex joins are required.\nIt is recommended over DataRaptor Extract for performance reasons when only one object and minimal transformation is needed.\nWhy not the others?\nA. DataRaptor Load is used for writing data to Salesforce, not retrieving.\nB. DataRaptor Transform is used when you need to transform data, not simply extract it.\nC. DataRaptor Extract can be used, but Turbo Extract is preferred for the use case of single object, no transformation — per best practices.\nSalesforce OmniStudio Developer Guide # DataRaptor Turbo Extract Best Practices\nOmniStudio Certification Study Guide # \"When to use Turbo Extract\""
+  },
+  {
+    "id": 73,
+    "category": "DataRaptors",
+    "text": "A developer needs to limit the of a DataRaptorExtract to a maximum of one result.\nHow should the developer configure this?",
+    "options": [
+      "Define a formula with the Filter function",
+      "Use a Custom Output Type when creating the DataRaptor",
+      "Use the LIMIT filter on the Extract definition",
+      "Set the Limit Property on the Action that calls the DataRaptor Extract."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "Using the LIMIT filter on the Extract definition allows the developer to specify the maximum number of results to return from the DataRaptor Extract. Defining a formula with the Filter function is used to filter the results based on a condition. Using a Custom Output Type when creating the DataRaptor is used to define the structure of the output data. Setting the Limit Property on the Action that calls the DataRaptor Extract has no effect on limiting the results."
+  },
+  {
+    "id": 74,
+    "category": "DataRaptors",
+    "text": "A developer creates a DataRaptor Extract to retrieve data to pass to an external service. The external service expects the field value to be an integer. However, the DataRaptor is sending it as a string.\nWhich action can the developer take to fix this?",
+    "options": [
+      "In the DataRaptor Output tab, select the Output Data Type of that field to Integer.",
+      "In the DataRaptor Output tab, enter the default value as 0 on the field.",
+      "In the DataRaptor Extract tab, set the Input Data Type field to Integer.",
+      "In the DataRaptor Formula tab, define a formula using the function TOINTEGER and use the formula as output."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The DataRaptor Formula tab allows the developer to define formulas using functions and operators to manipulate data. The TOINTEGER function converts a string value to an integer value. The developer can use this function to output the field value as an integer and use the formula as output"
+  },
+  {
+    "id": 75,
+    "category": "OmniScripts",
+    "text": "A developer writes an OmniScript that includes a DataRaptor that updates the Account status based on information provided from the OmniScript. The information must be updated only if the Account record already exists. Otherwise, a new account must be created.\nHow should the developer accomplish this task?",
+    "options": [
+      "Check the Upsert Key checkbox on the Account Status field",
+      "Check the Upsert Key and Is Required for Upsert checkboxes on the Account Id field",
+      "Populate the Lookup Object and Lookup Fields",
+      "Check Overwrite Target for All Null Inputs checkbox on the Account Id field"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The Upsert Key checkbox indicates that the field is used as a key for upserting records. The Is Required for Upsert checkbox indicates that the field is mandatory for upserting records. The developer needs to check both checkboxes on the Account Id field to update the Account status only if the Account record already exists. Otherwise, a new account will be created."
+  },
+  {
+    "id": 76,
+    "category": "DataRaptors",
+    "text": "A developer needs to limit the output of a Data Mapper Extract to a maximum of one result.\nHow should the developer configure this?",
+    "options": [
+      "Set the Limit property on the action that calls the Data Mapper Extract.",
+      "Use the LIMIT filter on the Extract definition.",
+      "Use a Custom Output Type when creating the Data Mapper.",
+      "Define a formula with the Filter function."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "According to the OmniStudio DataRaptor Extract documentation, if a developer wants to limit the number of records returned, the best way is to set the \"Limit\" property on the element or action that is calling the DataRaptor, such as in an Integration Procedure or OmniScript Action.\nA. Set the Limit property on the action that calls the Data Mapper Extract – This is the correct method. The calling context (e.g., OmniScript Action or Integration Procedure) includes a property for setting the limit on query results, which is a recommended and clean method to ensure only one record is retrieved.\nIncorrect Options:\nB. There is no \"LIMIT\" clause within the DataRaptor Extract definition UI or JSON definition itself.\nC. Custom Output Type controls the structure, not the quantity of output.\nD. The Filter function applies conditional logic, not record count.\nSalesforce OmniStudio Developer Guide # DataRaptor Extract Configuration"
+  },
+  {
+    "id": 77,
+    "category": "OmniScripts",
+    "text": "A developer is creating an OmniScript that provisions trail orgs to their customers. The following text block in the Omniscript uses a merge code to display the ID for the new trail org:",
+    "options": [
+      "To %sDetails: Customer|0: ID$",
+      "To %Details: Customer|1: ID%",
+      "To %%sDetails: Customer|0: ID%%",
+      "To %Details: Customer|n: ID%"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The correct syntax for merge codes in OmniScript is %%sNodeName%%, where NodeName is the name of the JSON node in the data source. The other options are either missing the s or using incorrect symbols."
+  },
+  {
+    "id": 78,
+    "category": "OmniScripts",
+    "text": "A developer is configuring the API URL in an HTTP Action element within an Integration Procedure.\nWhat is the merge code syntax for passing a Date node from an element named SetValues in the URL?",
+    "options": [
+      "t 'SetValues' ] [ 'Date' ]",
+      "{{SetValues.Date}}",
+      "%SetValues.Date%",
+      "%SetValues: Date%"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "In OmniStudio Integration Procedures, when referencing data from a prior step in the HTTP Action URL, the correct merge code syntax is:\n%ElementName.PropertyName%\nSo, referencing a value called Date from a step named SetValues must be written as:\n%SetValues.Date%\nThis is the format recognized by the OmniStudio Merge Language (OML) for dynamic value substitution in URLs or headers.\nIncorrect Options:\nA. Invalid syntax – not recognized by OmniStudio merge logic.\nB. {{SetValues.Date}} is used in FlexCards, not in Integration Procedures.\nD. %SetValues: Date% is incorrect merge syntax due to space and colon use.\nSalesforce OmniStudio Documentation # Merge Code Syntax for Integration Procedures"
+  },
+  {
+    "id": 79,
+    "category": "FlexCards",
+    "text": "A developer needs to create a list of cases for an account in a single Datable in a FlexCard. Like the one shown below.\nHow can the developer configure the FlexCard to display the case records in this way?",
+    "options": [
+      "Enable the record Looping feature on the data table elements",
+      "Select the Repeatable Mode property on the data table elements",
+      "Enable the Repeat Records feature on the FlexCard Setup tab",
+      "Disable the Repeat Record feature on the FlexCard setup tab"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The Repeatable Mode property on the data table elements allows the developer to display multiple records in a single data table. The Repeat Records feature on the FlexCard Setup tab is used to display multiple FlexCards for each record in a data source. The Record Looping feature on the data table elements is used to iterate over a list of records and perform actions on each record. The Overwrite Target for all Null input checkbox on the Account id field is used to overwrite the existing value in the target object with null if the input value is null."
+  },
+  {
+    "id": 80,
+    "category": "OmniScripts",
+    "text": "A developer is creating anOmniScript that Provisions trial orgs to their customers. The following text block in the OmniScript uses a merge code to display the ID for the new trial org:\nWelcome to Salesforce\nYour ID is %Details: Customer10:ID%\nDuring testing, the developer noticesthat the ID does not display. The data JSON is structured as shown below.\nHow should the developer correct the merge code in order for the ID to display?",
+    "options": [
+      "To %%Details:Customer|0:ID%%",
+      "To %%Details:Customer|n:ID%",
+      "To %%Details:Customer|1:ID%",
+      "To$Details:Customer|0:ID$"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The merge code syntax for accessing an array element is %%Details:Customer|1:ID%%, where 1 is the index of the element. The index starts from 1, not 0, so the first element is Customer|1. The % sign is used for single- value merge codes, not array merge codes. The $ sign is used for variables, not merge codes."
+  },
+  {
+    "id": 81,
+    "category": "DataRaptors",
+    "text": "A developer has an existing DataRaptorLoad that insert Contact records with inputs as LastName and firstName. The DataRaptor works as expected when previewed.\nThe developer creates an integration Procedure to test the DataRaptor and is using a SetValues element in the Integration Procedure toset the first name and last name for the contact record. The DataRaptor and Integration Procedure are set up as shown in the exhibit below.\nWhen the developer executes the Integration procedure in preview, the following error message displays: Required fields are missing: [last Name]’’,\nHow should the developer address this issue?",
+    "options": [
+      "SetValuesContactDetails should have been added to Additional input of DataRaptor Post Action in Integration Procedure",
+      "The Set values Action Keys should include the DataRaptor Post Action element name path, e,g LoadContactDetails, lastname",
+      "The DataRaptor Post Action in the integration procedure should have been executed before the Set Values Action",
+      "The valid field names should be added in the Domain object field in theDataRaptor"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "According to the Integration Procedure Actions page, “To pass data from a Set Values action to a DataRaptor action, add the Set Values action name to the Additional Input field of the DataRaptor action.”"
+  },
+  {
+    "id": 82,
+    "category": "Calculation Procedures and Matrices",
+    "text": "In an Expression Set, what is required for the output of a Calculation Step to be used in an Aggregation Step?",
+    "options": [
+      "It must be included in constants.",
+      "It must be included in the output.",
+      "It must be a calculation step."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "In Expression Sets, for any intermediate step (like Calculation) to be referenced in subsequent steps, such as Aggregation, the value must be made available via Output.\nB. It must be included in the output – Correct. Each step has an \"Include in Output\" checkbox. If not checked, its result is not accessible to following steps like Aggregation or Sub Expression.\nIncorrect Options:\nA. Constants are global but do not affect step dependency.\nC. It does not have to be a Calculation Step; any previous step’s output can be used if exposed.\nSalesforce OmniStudio # Expression Sets - Step Configuration"
+  },
+  {
+    "id": 83,
+    "category": "FlexCards",
+    "text": "On a FlexCard canvas, several fields display with Salesforce data, but one of the fields shows only the label. What could cause this?",
+    "options": [
+      "In the Setup Pabel, {recordId} is misspelled in the Data Source Input Map.",
+      "The field name in the FlexCard state does not match the DataRaptorExtract’s Output JSON Path name.",
+      "In the FlexCard state, the Field type for the field does not match the type in the Salesforce record.",
+      "There are No test Data test Parameters configured."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "According to the FlexCard Designer Overview page, one possible cause of a field showing only the label is that “the field name in the FlexCard state does not match the DataRaptor Extract’s Output JSON Path name”."
+  },
+  {
+    "id": 84,
+    "category": "DataRaptors",
+    "text": "A developer is building a DataRaptor Load for an Integrate Procedure used in an OmniScript.\nBased on best practices, how should the developer configure the Input JSON?",
+    "options": [
+      "Copy the Input JSON from the DataRaptor Acton Debug node.",
+      "Build the Input JSON node by node m an editor.",
+      "Copy the Input JSON from the OmniScript {Data} modal.",
+      "Build the Input JSON node by node m the DataRaptor Designer."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The best practice for configuring the Input JSON for a DataRaptor Load is to copy the Input JSON from the OmniScript {Data} modal. This ensures that the Input JSON matches the data structure and format of the OmniScript data. The DataRaptor Action Debug node may not have the same data as the OmniScript data, and building the Input JSON node by node in an editor or in the DataRaptor Designer may introduce errors or inconsistencies."
+  },
+  {
+    "id": 85,
+    "category": "Troubleshooting and Deployment",
+    "text": "A developer needs to configure an Expression Set to calculate the sum of the entire BasePrice.\nWhat is the most efficient way for the developer to meet this requirement?",
+    "options": [
+      "Add a Sub Expression step as SUM(BasePrice).",
+      "Add a Calculation Step as SUM(BasePrice).",
+      "Add an Aggregation Step as SUM(BasePrice)."
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The Expression Set component in OmniStudio allows developers to perform calculations using steps such as Aggregation, Calculation, and Sub Expression.\nC. Add an Aggregation Step as SUM(BasePrice) – This is correct. Aggregation steps are specifically designed to perform functions like SUM, AVG, COUNT, MIN, MAX over collections (arrays) of data. In this use case, summing the entire BasePrice array is best handled using an Aggregation Step.\nIncorrect Options:\nA. Sub Expression Step is used to combine or manipulate previously calculated values, not to aggregate across an array.\nB. Calculation Step is used for row-level calculations, not aggregation across multiple rows.\nSalesforce OmniStudio Documentation # Expression Sets # Aggregation Step"
+  },
+  {
+    "id": 86,
+    "category": "OmniScripts",
+    "text": "A developer writes an OmniScript that includes a DataRaptor that updates the Account statue based on information provided from the OmniScript. The information must be updated only if the Account record already exists. Otherwise, a new account must be created.\nHow should the developer accomplish this task?",
+    "options": [
+      "Populate the Lookup object and Lookup fields",
+      "Check the Upset key and is required for Upsert checkboxes on the Account id field",
+      "Check the Upsert key checkbox on the Account Status field",
+      "Check Overwrite Target for all Null input checkbox on the Account id field"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "According to the OmniStudio Developer Guide, “To upsert a record, select the Upsert Key checkbox for the field that contains the unique identifier for the record. If you want to create a new record when no match is found, select Is Required for Upsert.” Therefore, the correct answer is B."
+  },
+  {
+    "id": 87,
+    "category": "Integration Procedures",
+    "text": "Refer to theexhibit below. In this integration production structure, what Send JSON Path would be used to send the Output of the Action1 element to a Remote Action?",
+    "options": [
+      "Action1. BlockB. Block A",
+      "Action1: BlockB. Block A",
+      "BlockA: BlockB. Action 1",
+      "BlockB:BlockB. Action1"
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The correct syntax for the Send JSON Path is ActionName: BlockName, where ActionName is the name of the action element and BlockName is the name of the block element that contains the output data. The other options are either missing the colon or using incorrect names."
+  },
+  {
+    "id": 88,
+    "category": "Calculation Procedures and Matrices",
+    "text": "Refer to the following row-versioned calculation matrix.\nThe developer needs to delete the row that contains the Code CA-SF.\nIf the developer deletes that row in Version 3, whatis the result?",
+    "options": [
+      "The row is deleted only in Version 3.",
+      "The row is deleted In Versions 2 and 3 but will remain in Version 1.",
+      "The row is deleted in Version 3 and Version 1.",
+      "The row is deleted in all versions"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "Deleting a row in Version 3 will only affect that version, not any previous or future versions. The row that contains the Code CA-SF will remain in Versions 1 and 2, as well as any versions created after Version 3. The other options are incorrect because they imply that deleting a row in one version will affect other versions as well."
+  },
+  {
+    "id": 89,
+    "category": "OmniScripts",
+    "text": "A developer needs to retrieve data from an external system that stores policy data. The external system supports REST APIs to access and update the policies. Due to the volume of the policy data and peak hours of hours of business, calls to the REST APIs sometimes take longer than expected to response.\nThe developer creates an Integration Procedure to retrieve the policy data for use in an OmniScript.\nGiven the external system’s known performance issues, which configuration should be used to implement the call to the external system?\nChoose 2 answers",
+    "options": [
+      "Set the Timeout property on the HTTP Action in the Integration Procedure",
+      "Configure a Remote action with timeout settings of 120000",
+      "Check the Chainable checkbox on the integration procedure Action in the OmniScript",
+      "Check the Chain on Step Check on the HTTP Action in the Integration Procedure"
+    ],
+    "correct": [
+      0,
+      3
+    ],
+    "explanation": "Setting the Timeout property on the HTTP Action in the Integration Procedure allows the developer to specify how long to wait for a response from the external system before timing out. Checking the Chain on Step Check on the HTTP Action in the Integration Procedure allows the developer to chain multiple HTTP Actions together and execute them sequentially. Configuring a Remote action with timeout settings of 120000 is not necessary, as it is already done by default in OmniStudio. Checking the Chainable checkbox on the integration procedure Action in the OmniScript has no effect on calling an external system."
+  },
+  {
+    "id": 90,
+    "category": "OmniScripts",
+    "text": "A healthcare company wants to enable its subscribers to add, edit, or delete dependents related to their policy via their Community portal. The developer on the project decides to use an OmniScript.\nHow should the developer configure the OmniScript to provide this functionality?",
+    "options": [
+      "Use an Edit Block element configured with Remote Actions.",
+      "Use a Text Block element and a Remote Action element.",
+      "Use an Input Block element and a Data Mapper Post Action element.",
+      "Use an Edit Block element configured with SOQL statements."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "In OmniStudio, the Edit Block element is purpose-built for allowing users to dynamically add, edit, or delete rows of related data, such as dependents under a policy. To save these changes, Remote Actions (typically backed by Apex or API) are used to process each record operation (Create/Update/Delete).\nA. Use an Edit Block element configured with Remote Actions – Correct. This is the recommended and most scalable way to support CRUD operations in OmniScripts for collections (e.g., dependents). The Edit Block provides UI-level support, while Remote Actions handle back-end interaction with Salesforce or external systems.\nIncorrect Options:\nB. Text Block is for display purposes and cannot manage data input or backend actions.\nC. Input Block elements do not support row-level add/edit/delete functionality as Edit Blocks do.\nD. SOQL is a read-only query language and cannot be used to update or delete records directly within an OmniScript.\nSalesforce OmniStudio Guide # OmniScript Edit Block Element\nOmniStudio Best Practices # CRUD Operations in OmniScripts"
+  },
+  {
+    "id": 91,
+    "category": "DataRaptors",
+    "text": "A developer is configuring a DataRaptor Load to Savecontract data. The developer needs to set the record type of the contact using DeveloperName.\nWhich two configuration actions should the developer take to set this up in the DataRaptor Load?",
+    "options": [
+      "Check is Lookup property when mapping the fields.",
+      "Add Link to RecordType object in the Contact Object with the id field of RecordType object.",
+      "Select RecordType in the Lookup object list. Development in the lookup Field list, and ID in the Lookup Requested Field list.",
+      "Select RecordType in the Lookup Object list. ID in the Lookup Field list, and Development in the Lookup requested Field list."
+    ],
+    "correct": [
+      0,
+      2
+    ],
+    "explanation": "A Set Values Action in a Value field and a Remote Action in an Additional Output value field can execute a function like CONCAT or DATEDIFF by using the syntax {{function(parameters)}}. For example, {{CONCAT(‘Hello’, ‘World’)}} or {{DATEDIFF(‘2021-01-01’, ‘2021-01-31’)}}."
+  },
+  {
+    "id": 92,
+    "category": "FlexCards",
+    "text": "A developer creates a new FlexCardto display customer data and actions, such as updating billing information and changing the contact for the customer account. The FlexCard contains 10 fields and 5 actions.\nDuring testing, several fields display with the correct data, but one of the fieldsshows only the label.\nWhat could cause this?",
+    "options": [
+      "The fields have exceeded the maximum number allowed on the card.",
+      "The field is null 0 the Salesforce record.",
+      "{recordld} us misspelled in the Data Source Input Map.",
+      "There are no test parameters configured."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "According to the FlexCard Designer Overview page, another possible cause of a field showing only the label is that “the field is null on the Salesforce record”."
+  },
+  {
+    "id": 93,
+    "category": "DataRaptors",
+    "text": "A developer creates an Integration Procedure with a Set values and a DataRaptor Extract Action that requires Accountld as a key. When the developer previews the Integration Procedure, the developer enters the Accountld correctly and executes the preview. The developer sees the dataextracted by the DataRaptor in the Debug Log, but the response is empty.\nWhat is the likely cause of this issue?",
+    "options": [
+      "The Response cannot be previewed directly.",
+      "The DataRaptor Action did not have the Add Response To Response JSON property set to true.",
+      "A Response Action was not added to the Integration Procedure.",
+      "The Accountld used for the preview is invalid."
+    ],
+    "correct": [
+      1
+    ],
+    "explanation": "The Add Response To Response JSON property on the DataRaptor Action indicates that the output of the DataRaptor should be added to the response JSON of the Integration Procedure. If this property is not set to true, the response will be empty even if the DataRaptor extracts data successfully."
+  },
+  {
+    "id": 94,
+    "category": "OmniScripts",
+    "text": "A developer creates an OmniScript to update billing information. After analyzing the different types of customer interactions that occur at the company, the developer determines updating billing information should be included in the majority of customer interactions.\nWhat should the developer use to configure the action that invokes the OmniScript?",
+    "options": [
+      "OmniScript Action",
+      "Custom Action",
+      "Lightning Action"
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "From OmniStudio Best Practices for Modular Script Design, OmniScript Actions are the preferred mechanism to invoke another OmniScript within a parent OmniScript. This approach enables reusability and modularization, especially when a function (like updating billing information) is common across many interactions.\nA. OmniScript Action – This is the correct and standard method for embedding or launching one OmniScript from another. It allows developers to reuse common scripts without duplicating logic.\nIncorrect Options:\nB. Custom Action requires custom Apex or LWC development, which is unnecessary for this use case.\nC. Lightning Action is typically used to invoke OmniScripts from Lightning pages, not within OmniScripts themselves.\nOmniStudio Developer Guide # OmniScript Actions"
+  },
+  {
+    "id": 95,
+    "category": "Calculation Procedures and Matrices",
+    "text": "In a calculation procedure, what is required for the output of a calculation step to be used in an aggregation step?",
+    "options": [
+      "It must be included in constants.",
+      "It must be a matrix lookup step.",
+      "It must be a calculation step.",
+      "It must be included in the calculation output."
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "In a calculation procedure, the output of a calculation step must be included in the calculation output in order to be used in an aggregation step. The calculation output defines the variables that are available for aggregation"
+  },
+  {
+    "id": 96,
+    "category": "DataRaptors",
+    "text": "What two advantages does a DataRaptor Turbo Extract have over a standard DataRaptor Extract?\nChoose 2 answers",
+    "options": [
+      "It populates data in PDF and DocuSign format",
+      "It is easier to configure",
+      "It has better performance at runtime",
+      "It supports complex field mappings"
+    ],
+    "correct": [
+      1,
+      2
+    ],
+    "explanation": "A DataRaptor Turbo Extract is a simplified version of a DataRaptor Extract that can retrieve data from a single object without changing the structure of the output data. It is easier to configure because it does not require defining extraction steps or JSON paths. It also has better performance at runtime because it uses a native query engine instead of a custom one"
+  },
+  {
+    "id": 97,
+    "category": "OmniScripts",
+    "text": "A developer examines data received from an external data source. The data is nested two levels down in the JSON structure.\nWhich OmniStudio tool could the developer use to simplify this data?",
+    "options": [
+      "Data Mapper Transform",
+      "HTTP Action Element",
+      "Integration Procedure",
+      "Guided Workflow"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "According to Salesforce OmniStudio Integration Procedures documentation, when working with deeply nested JSON, Integration Procedures are ideal. They allow developers to flatten and manipulate JSON data, especially when handling external responses.\nC. Integration Procedure – This is correct. IPs provide Response Transformers, DataRaptor Transforms, and Response Actions to reshape and simplify nested data structures for consumption by front-end components.\nIncorrect Options:\nA. DataRaptor Transform is used inside IPs but cannot directly handle external HTTP calls or manage complex orchestration.\nB. HTTP Action Element is used inside an Integration Procedure, but by itself, it does not process or simplify the data.\nD. Guided Workflow is not a recognized OmniStudio component for data transformation.\nOmniStudio Integration Procedures Guide # Handling Nested JSON"
+  },
+  {
+    "id": 98,
+    "category": "Integration Procedures",
+    "text": "An Integration Procedure uses an HTTP action to make a REST API call. The response from the REST API must be converted into a specific XML structure before sending it as an input to another external web service.\nHow should the developer configure the Integration Procedure to meet this requirement?",
+    "options": [
+      "Use a Remote Action that calls the XMLStreamWriter class.",
+      "Use a Data Mapper Extract and check the XML checkbox on the Output JSON Path.",
+      "Use a Remote Action that calls the XMLStreamReader class.",
+      "Use a Data Mapper Transform to convert JSON to XML."
+    ],
+    "correct": [
+      0
+    ],
+    "explanation": "OmniStudio does not natively support direct JSON-to-XML transformation using DataRaptors. When a transformation to specific XML formats is needed for integration with external web services, it is recommended to use Remote Actions that invoke custom Apex classes.\nA. Use a Remote Action that calls the XMLStreamWriter class – Correct. The XMLStreamWriter Apex class provides precise control over XML structure and is the Salesforce-recommended way to programmatically generate XML from data within a Remote Action step in an Integration Procedure.\nIncorrect Options:\nB. The XML checkbox in DataRaptor does not convert JSON to XML; it defines output data format for display or API serialization.\nC. XMLStreamReader is used for parsing XML, not for generating it.\nD. DataRaptor Transforms only manipulate JSON structure; they do not support converting JSON into XML format.\nSalesforce Developer Guide # Apex XMLStreamWriter Class\nOmniStudio Integration Procedures # Using Remote Actions with Custom Apex"
+  },
+  {
+    "id": 99,
+    "category": "FlexCards",
+    "text": "A developer creates a Flexcard that displays a contact’s mailing address and passes the contact’s postal code to a child FlexCard.\nWhen configuration text elements in the child FlexCard, what syntax should a developer use to refer to the contact’s postal code?",
+    "options": [
+      "{Postalcode}",
+      "{Parent.postalcode}",
+      "{Records.postalcode}",
+      "{Params.postalcode}"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "The Params node contains the data that is passed from the parent FlexCard to the child FlexCard. The developer should use {Params.postalcode} to refer to the contact’s postal code in the child FlexCard."
+  },
+  {
+    "id": 100,
+    "category": "OmniScripts",
+    "text": "What OmniStudio tool pre-populates the data m a PDF used by an OmniScript?",
+    "options": [
+      "A SOQL Query",
+      "A DataRaptor Load",
+      "A DataRaptor Extract",
+      "A DataRaptor Transform"
+    ],
+    "correct": [
+      3
+    ],
+    "explanation": "According to the DataRaptor Transform Overview page, a DataRaptor Transform can be used to “pre- populate data in PDFs used by OmniScripts”."
+  },
+  {
+    "id": 101,
+    "category": "OmniScripts",
+    "text": "A developer builds a new OmniScript. It contains aSet Values element with a ContextId key/value pair that was used during testing.\nWhat should the developer do before moving the OmniScript to a production org?",
+    "options": [
+      "Update the ContextId value to specify an id from the Production org.",
+      "Add a Show/Hide condition on the Set Values element.",
+      "Delete or Deactivate the Set Values element.",
+      "Deactivate the contextId key/value pair"
+    ],
+    "correct": [
+      2
+    ],
+    "explanation": "The Set Values element with a ContextId key/value pair was used for testing purposes and is not needed for production. The developer should delete or deactivate the Set Values element before moving the OmniScript to a production org."
+  },
+  {
+    "id": 102,
+    "category": "OmniScripts",
+    "text": "A developer is building an OmniScript and needs to retrieve data from Salesforce and from an on-premises billing database.\nWhich two OmniScript elements could retrieve this data?\nChoose 2 answers",
+    "options": [
+      "Navigate Action",
+      "DataRaptor Extract Action",
+      "HTTP Action",
+      "Response Action"
+    ],
+    "correct": [
+      1,
+      2
+    ],
+    "explanation": "According to the OmniScript Action Elements page, a DataRaptor Extract Action can be used to “get data from one or more Salesforce records” and an HTTP Action can be used to “get, save, or delete data through a web application programming interface (API)”."
+  }
+]

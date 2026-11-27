@@ -2156,6 +2156,8 @@ body {
     const text = $(`#qe-${qid}`).innerText.trim();
     const opts = [];
     for (let i = 0; i < n; i++) opts.push($(`#oe-${qid}-${i}`).value.trim());
+    const marked = [];
+    for (let i = 0; i < n; i++) if ($(`#ck-${qid}-${i}`)?.checked) marked.push(i);
 
     const el = $(`#air-${qid}`);
     el.className = 'ai-result show wait';
@@ -2176,17 +2178,20 @@ body {
         body: JSON.stringify({
           question: text,
           options: opts,
+          marked_correct: marked,
+          cert: currentQuizTitle,
         }),
       });
 
-      const d = await r.json();
+      const d = await r.json().catch(() => ({}));
 
       if (!r.ok) {
         throw new Error(d.error || d.detail || `HTTP ${r.status}`);
       }
 
-      el.className = `ai-result show ${d.is_correct ? 'ok' : 'ko'}`;
-      el.innerHTML = (d.text || 'Nessuna risposta ricevuta.').replace(/\n/g, '<br>');
+      const state = d.is_correct === true ? 'ok' : d.is_correct === false ? 'ko' : 'wait';
+      el.className = `ai-result show ${state}`;
+      el.innerHTML = esc(d.text || 'Nessuna risposta ricevuta.').replace(/\n/g, '<br>');
     } catch (e) {
       el.className = 'ai-result show ko';
       el.innerHTML = 'Errore: ' + esc(e.message);

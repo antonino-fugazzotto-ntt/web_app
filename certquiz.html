@@ -494,6 +494,14 @@ body {
 .ai-result.ok { background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); }
 .ai-result.ko { background: var(--red-bg); border: 1px solid var(--red-border); color: var(--red); }
 .ai-result.wait { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber); }
+.ai-result .ai-meta { display: block; margin-top: 8px; font-size: 11px; opacity: 0.75; }
+
+.ai-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px;
+  color: var(--green); background: var(--green-bg); border: 1px solid var(--green-border);
+}
+.ai-badge.ko { color: var(--red); background: var(--red-bg); border-color: var(--red-border); }
 
 /* Results panel */
 .results-panel {
@@ -1787,6 +1795,7 @@ body {
                 <rect x="4" y="4" width="10" height="10" rx="2"></rect>
               </svg>
             </button>
+            ${isAdmin ? `<span class="ai-badge hidden" id="aib-${q.id}"></span>` : ''}
             ${isAdmin ? `<button class="btn btn-ghost btn-sm" data-edit="${q.id}" data-n="${opts.length}" style="padding:4px 10px;font-size:11px;">Modifica</button>` : ''}
             <button class="btn btn-ghost btn-sm translate-btn" data-translate="${q.id}" style="padding:4px 10px;font-size:11px;">Italiano</button>
           </div>
@@ -1850,6 +1859,8 @@ body {
 
     h += '<div id="quizResults"></div>';
     body.innerHTML = h;
+
+    if (isAdmin) questions.forEach(q => renderAiState(q));
 
     // Bind option clicks
     $$('.opt').forEach(el => el.addEventListener('click', function() {
@@ -2109,19 +2120,28 @@ body {
     for (let i = 0; i < n; i++) if ($(`#ck-${qid}-${i}`).checked) corr.push(i);
 
     try {
-      const { error } = await sb.from('questions').update({
+      const q = questions.find(x => x.id === qid);
+      const patch = {
         question_text: text,
         options: opts,
         correct_answers: corr,
         explanation: explanation || null,
-      }).eq('id', qid);
+      };
+      // Se cambiano domanda, opzioni o risposte corrette, la validazione AI non vale più.
+      const resetAi = q && hasAiColumns(q) && !matchesSaved(q, text, opts, corr);
+      if (resetAi) Object.assign(patch, AI_RESET);
+
+      const { error } = await sb.from('questions').update(patch).eq('id', qid);
       if (error) throw error;
-      const q = questions.find(x => x.id === qid);
       if (q) {
         q.question_text = text;
         q.options = opts;
         q.correct_answers = corr;
         q.explanation = explanation || '';
+        if (resetAi) {
+          Object.assign(q, AI_RESET);
+          renderAiState(q);
+        }
       }
       // Update the read-only view
       $(`#qt-${qid}`).textContent = text;
@@ -2145,8 +2165,82 @@ body {
       } else if (expEl) {
         expEl.remove();
       }
-      toast('Domanda salvata');
+      toast(resetAi ? 'Domanda salvata — validazione AI da rifare' : 'Domanda salvata');
     } catch (e) { toast('Errore: ' + e.message); }
+  }
+
+  // ===== ADMIN: AI VALIDATION STATE =====
+  const AI_RESET = { ai_validated: false, ai_validated_at: null, ai_answers: null, ai_result: null };
+
+  // Le colonne esistono solo dopo la migrazione 20261127000000_questions_ai_validation.sql
+  function hasAiColumns(q) { return q && 'ai_validated' in q; }
+
+  function sameIdx(a, b) {
+    const x = [...(a || [])].map(Number).sort((m, n) => m - n);
+    const y = [...(b || [])].map(Number).sort((m, n) => m - n);
+    return x.length === y.length && x.every((v, i) => v === y[i]);
+  }
+
+  function savedCorrect(q) {
+    return Array.isArray(q.correct_answers) ? q.correct_answers : [q.correct_answers];
+  }
+
+  // Confronto tollerante agli spazi: innerText del campo modificabile può normalizzarli.
+  const normWs = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+
+  function matchesSaved(q, text, opts, corr) {
+    const savedOpts = (q.options || []).map(normWs);
+    return normWs(q.question_text) === normWs(text)
+      && savedOpts.length === opts.length
+      && savedOpts.every((o, i) => o === normWs(opts[i]))
+      && sameIdx(savedCorrect(q), corr);
+  }
+
+  function renderAiState(q) {
+    const badge = $(`#aib-${q.id}`);
+    const btn = $(`[data-ai="${q.id}"]`);
+    const el = $(`#air-${q.id}`);
+    if (!badge || !hasAiColumns(q)) return;
+
+    const checked = !!q.ai_result;
+    const when = q.ai_validated_at ? new Date(q.ai_validated_at).toLocaleString('it-IT') : '';
+    if (q.ai_validated) {
+      badge.className = 'ai-badge';
+      badge.textContent = '✓ Validato AI';
+      badge.title = when ? `Validato il ${when}` : 'Validato AI';
+    } else if (checked) {
+      badge.className = 'ai-badge ko';
+      badge.textContent = '⚠ AI in disaccordo';
+      badge.title = when ? `Verificato il ${when}` : '';
+    } else {
+      badge.className = 'ai-badge hidden';
+      badge.textContent = '';
+    }
+
+    if (btn) btn.textContent = checked ? 'Riverifica AI' : 'Verifica AI';
+    if (el) {
+      if (checked) {
+        el.className = `ai-result show ${q.ai_validated ? 'ok' : 'ko'}`;
+        el.innerHTML = esc(q.ai_result).replace(/\n/g, '<br>')
+          + (when ? `<span class="ai-meta">Ultima verifica: ${esc(when)}</span>` : '');
+      } else {
+        el.className = 'ai-result';
+        el.innerHTML = '';
+      }
+    }
+  }
+
+  async function persistAiResult(q, d) {
+    const patch = {
+      ai_validated: d.is_correct === true,
+      ai_validated_at: new Date().toISOString(),
+      ai_answers: Array.isArray(d.ai_correct) ? d.ai_correct : null,
+      ai_result: d.text || null,
+    };
+    const { error } = await sb.from('questions').update(patch).eq('id', q.id);
+    if (error) throw error;
+    Object.assign(q, patch);
+    renderAiState(q);
   }
 
   // ===== ADMIN: VERIFY AI (via Supabase Edge Function) =====
@@ -2192,6 +2286,19 @@ body {
       const state = d.is_correct === true ? 'ok' : d.is_correct === false ? 'ko' : 'wait';
       el.className = `ai-result show ${state}`;
       el.innerHTML = esc(d.text || 'Nessuna risposta ricevuta.').replace(/\n/g, '<br>');
+
+      // Memorizza l'esito solo se riguarda la domanda così com'è salvata.
+      const q = questions.find(x => x.id === qid);
+      if (q && d.is_correct !== null && d.is_correct !== undefined) {
+        if (!hasAiColumns(q)) {
+          toast('Esito non salvato: manca la migrazione ai_validated su questions');
+        } else if (!matchesSaved(q, text, opts, marked)) {
+          toast('Esito non salvato: salva prima le modifiche alla domanda e riverifica');
+        } else {
+          try { await persistAiResult(q, d); }
+          catch (err) { toast('Esito non salvato: ' + err.message); }
+        }
+      }
     } catch (e) {
       el.className = 'ai-result show ko';
       el.innerHTML = 'Errore: ' + esc(e.message);
